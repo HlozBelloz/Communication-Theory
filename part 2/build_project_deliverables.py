@@ -217,15 +217,33 @@ def build_report_docx():
     doc.add_page_break()
     add_h1("3. Output Figures (Requirements 8 & 9)")
     
-    add_p("Requirement 8: Plot of input and output signals on the same figure (for L = 2, 4, 16):", bold=True)
-    if os.path.exists("input_vs_output_all_levels.png"):
-        doc.add_picture("input_vs_output_all_levels.png", width=Inches(5.8))
-        add_p("Figure 1: Input signal x(t) and Reconstructed Output x_out(t) on the same figure for L = 2, 4, and 16 (Ns = 3).", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8, font_size=10)
+    add_p("Requirement 8: Plot of input and output signals on the same figure for each quantization level:", bold=True)
+    
+    p_l2 = os.path.join(BASE_DIR, "input_vs_output_L2.png")
+    if os.path.exists(p_l2):
+        doc.add_picture(p_l2, width=Inches(5.6))
+        add_p("Figure 1: Input signal x(t) and Reconstructed Output x_out(t) for L = 2 (Ns = 3).", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8, font_size=9.5)
+
+    p_l4 = os.path.join(BASE_DIR, "input_vs_output_L4.png")
+    if os.path.exists(p_l4):
+        doc.add_picture(p_l4, width=Inches(5.6))
+        add_p("Figure 2: Input signal x(t) and Reconstructed Output x_out(t) for L = 4 (Ns = 3).", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8, font_size=9.5)
+
+    p_l16 = os.path.join(BASE_DIR, "input_vs_output_L16.png")
+    if os.path.exists(p_l16):
+        doc.add_picture(p_l16, width=Inches(5.6))
+        add_p("Figure 3: Input signal x(t) and Reconstructed Output x_out(t) for L = 16 (Ns = 3).", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8, font_size=9.5)
+
+    p_all = os.path.join(BASE_DIR, "input_vs_output_all_levels.png")
+    if os.path.exists(p_all):
+        doc.add_picture(p_all, width=Inches(5.6))
+        add_p("Figure 4: Comparative 3-panel display of Input x(t) and Reconstructed Output x_out(t) for all levels (L = 2, 4, 16).", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=8, font_size=9.5)
 
     add_p("Requirement 9: Plot of Huffman coding efficiency versus number of quantization levels:", bold=True)
-    if os.path.exists("efficiency_vs_levels.png"):
-        doc.add_picture("efficiency_vs_levels.png", width=Inches(5.8))
-        add_p("Figure 2: Huffman Coding Efficiency (%) vs Number of Quantization Levels (L).", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10, font_size=10)
+    p_eff = os.path.join(BASE_DIR, "efficiency_vs_levels.png")
+    if os.path.exists(p_eff):
+        doc.add_picture(p_eff, width=Inches(5.6))
+        add_p("Figure 5: Huffman Coding Efficiency (%) vs Number of Quantization Levels (L).", italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10, font_size=9.5)
 
     # 4. Comments & Questions (Requirement 10)
     doc.add_page_break()
@@ -288,7 +306,7 @@ def build_report_pdf():
     body_bold = ParagraphStyle('RepBodyBold', fontName='Times-Bold', fontSize=9.5, leading=13, spaceAfter=2)
     body_center = ParagraphStyle('RepBodyCenter', fontName='Times-Bold', fontSize=9.5, leading=13, alignment=1, spaceAfter=4)
     caption = ParagraphStyle('RepCaption', fontName='Times-Italic', fontSize=8.5, leading=11.5, alignment=1, spaceAfter=6)
-    code_style = ParagraphStyle('RepCode', fontName='Courier', fontSize=6.0, leading=7.0, spaceAfter=2)
+    code_style = ParagraphStyle('RepCode', fontName='Courier', fontSize=5.5, leading=6.4, spaceAfter=2)
     
     th_style = ParagraphStyle('RepTH', fontName='Times-Bold', fontSize=8.5, leading=10.5, alignment=1)
     td_style = ParagraphStyle('RepTD', fontName='Times-Roman', fontSize=8.5, leading=10.5, alignment=1)
@@ -368,23 +386,44 @@ def build_report_pdf():
                            "&bull; L = 16: R = 4, L_avg = 3.8911 &rarr; <b>Rate = 2.72 %, CR = 1.0280</b> (uses 393 bits vs 404 fixed bits, saving 11 bits).<br/>"
                            "<i>Note:</i> Downsampling with Ns = 3 reduces samples from 301 to 101, yielding a 3:1 (66.4%) compression factor at the sampling stage.", body))
 
-    # Page 2: Output Figures (Req 8 & 9)
+    # Page 2: Output Figures (Req 8) - L = 2 and L = 4
     story.append(PageBreak())
     story.append(Paragraph("3. Output Figures (Requirements 8 & 9)", h1))
+    story.append(Paragraph("<b>Requirement 8: Plot of input and output signals on the same figure for each quantization level:</b>", body_bold))
     
-    story.append(Paragraph("<b>Requirement 8: Plot of input and output signals on the same figure (L = 2, 4, 16):</b>", body_bold))
-    if os.path.exists("input_vs_output_all_levels.png"):
-        story.append(Image("input_vs_output_all_levels.png", width=460, height=310))
-        story.append(Paragraph("Figure 1: Input signal x(t) and Reconstructed Output x_out(t) for L = 2, 4, and 16 (Ns = 3).", caption))
+    p_l2 = os.path.join(BASE_DIR, "input_vs_output_L2.png")
+    if os.path.exists(p_l2):
+        story.append(Image(p_l2, width=440, height=248))
+        story.append(Paragraph("Figure 1: Input signal x(t) and Reconstructed Output x_out(t) for L = 2 (Ns = 3).", caption))
 
-    story.append(Spacer(1, 4))
-    story.append(Paragraph("<b>Requirement 9: Plot of Huffman coding efficiency versus number of quantization levels:</b>", body_bold))
-    if os.path.exists("efficiency_vs_levels.png"):
-        story.append(Image("efficiency_vs_levels.png", width=460, height=255))
-        story.append(Paragraph("Figure 2: Huffman Coding Efficiency (%) vs Number of Quantization Levels (L).", caption))
+    story.append(Spacer(1, 8))
+    p_l4 = os.path.join(BASE_DIR, "input_vs_output_L4.png")
+    if os.path.exists(p_l4):
+        story.append(Image(p_l4, width=440, height=248))
+        story.append(Paragraph("Figure 2: Input signal x(t) and Reconstructed Output x_out(t) for L = 4 (Ns = 3).", caption))
 
-    # Page 3: Discussion & Comments (Req 10)
+    # Page 3: Output Figures (Req 8) - L = 16 and Combined Comparison
     story.append(PageBreak())
+    p_l16 = os.path.join(BASE_DIR, "input_vs_output_L16.png")
+    if os.path.exists(p_l16):
+        story.append(Image(p_l16, width=440, height=248))
+        story.append(Paragraph("Figure 3: Input signal x(t) and Reconstructed Output x_out(t) for L = 16 (Ns = 3).", caption))
+
+    story.append(Spacer(1, 8))
+    p_all = os.path.join(BASE_DIR, "input_vs_output_all_levels.png")
+    if os.path.exists(p_all):
+        story.append(Image(p_all, width=420, height=326))
+        story.append(Paragraph("Figure 4: Comparative 3-panel display of Input x(t) and Reconstructed Output x_out(t) for all levels (L = 2, 4, 16).", caption))
+
+    # Page 4: Requirement 9 (Efficiency Plot) & Requirement 10 (Discussion & Comments)
+    story.append(PageBreak())
+    story.append(Paragraph("<b>Requirement 9: Plot of Huffman coding efficiency versus number of quantization levels:</b>", body_bold))
+    p_eff = os.path.join(BASE_DIR, "efficiency_vs_levels.png")
+    if os.path.exists(p_eff):
+        story.append(Image(p_eff, width=420, height=268))
+        story.append(Paragraph("Figure 5: Huffman Coding Efficiency (%) vs Number of Quantization Levels (L).", caption))
+
+    story.append(Spacer(1, 10))
     story.append(Paragraph("4. Discussion & Comments (Requirement 10)", h1))
     
     story.append(Paragraph("<b>10.1 Why is there a difference between the input and output signals?</b>", body_bold))
@@ -680,9 +719,9 @@ def build_report_explanation_pdf():
     story.append(Paragraph("1. Streamlined Report Layout (Needed Stuff Only)", h1))
     story.append(Paragraph("The report contains strictly what the project brief requested &mdash; no unrequested filler:<br/>"
                            "&bull; <b>Page 1:</b> Group IDs, Parameters (a = 9, b = 1), Signal x(t), Summary Table of Values, and Calculations (Req 11 & 12).<br/>"
-                           "&bull; <b>Page 2:</b> Output Figures: Input vs Output on same figure (Req 8) & Huffman Efficiency vs Levels (Req 9).<br/>"
-                           "&bull; <b>Page 3:</b> Comments & Discussion: Difference between input and output, 4 enhancement ways (Req 10).<br/>"
-                           "&bull; <b>Page 4+:</b> Single MATLAB file (Mazen_Altelbany.m) containing main script and local subfunctions.", body))
+                           "&bull; <b>Pages 2 &ndash; 3:</b> Output Figures for Requirement 8: Individual high-resolution plots for L = 2 (Figure 1), L = 4 (Figure 2), L = 16 (Figure 3), and the comprehensive 3-panel comparison (Figure 4).<br/>"
+                           "&bull; <b>Page 4:</b> Output Figure for Requirement 9 (Figure 5: Efficiency vs Levels curve) & Discussion/Comments (Req 10).<br/>"
+                           "&bull; <b>Pages 5 &ndash; 8:</b> Single MATLAB file (Mazen_Altelbany.m) containing main script and local subfunctions.", body))
 
     story.append(Paragraph("2. Deep Dive into the Simulation Results Table", h1))
     table_expl = [
@@ -711,8 +750,9 @@ def build_report_explanation_pdf():
         story.append(Spacer(1, 1))
 
     story.append(Paragraph("3. Explaining the Output Graphs to the Professor", h1))
-    story.append(Paragraph("<b>Graph 1 (Requirement 8):</b> Continuous input x(t) (blue) vs staircase reconstructed output x_out(t) (red). L = 2 is a square-wave-like 1-bit approximation. L = 4 shows 4 steps. L = 16 closely hugs the sinusoidal curve.<br/>"
-                           "<b>Graph 2 (Requirement 9):</b> Huffman coding efficiency stays above 98.7% across all levels, approaching 100% and validating Shannon's source coding theorem.", body))
+    story.append(Paragraph("<b>Figures 1 &ndash; 3 (Requirement 8 - Individual Plots):</b> Show input x(t) (blue) vs reconstructed output x_out(t) (red staircase) individually for L = 2, 4, and 16. L = 2 gives a square-wave-like 1-bit approximation. L = 4 shows 4 distinct quantization levels. L = 16 closely hugs the sinusoidal curve.<br/>"
+                           "<b>Figure 4 (Requirement 8 - Comparative Plot):</b> Displays all three quantization levels side-by-side in subplots on one figure, making the visual improvement from L = 2 to L = 16 immediately obvious.<br/>"
+                           "<b>Figure 5 (Requirement 9 - Efficiency Curve):</b> Plots Huffman coding efficiency (%) vs number of quantization levels (L). Stays above 98.7% across all levels, approaching 100% and validating Shannon's source coding theorem.", body))
 
     story.append(Paragraph("4. Step-by-Step Viva Presentation Strategy (Office C4.329)", h1))
     story.append(Paragraph("1. <b>Signal:</b> <i>'Input is x(t) = 9 sin(0.5 pi t) + 9 cos(0.3 pi t) from student ID digits a = 9 and b = 1.'</i><br/>"
